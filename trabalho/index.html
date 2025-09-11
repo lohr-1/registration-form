@@ -18,7 +18,8 @@
           <p>Create your account</p>
         </header>
 
-        <form class="form" novalidate>
+        <!-- form com id/action/method e novalidate -->
+        <form class="form" id="form" action="enviado.html" method="get" novalidate>
           <div class="field">
             <label for="nome">Name</label>
             <input
@@ -30,6 +31,7 @@
               autocomplete="name"
               pattern="^[A-Za-zÀ-ÿ]+(?: [A-Za-zÀ-ÿ]+)+$"
             />
+            <p class="error" aria-live="polite"></p>
           </div>
 
           <div class="field">
@@ -43,6 +45,7 @@
               autocomplete="email"
               pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$"
             />
+            <p class="error" aria-live="polite"></p>
           </div>
 
           <div class="field">
@@ -52,12 +55,13 @@
               name="tel"
               type="tel"
               inputmode="tel"
-              placeholder="(00) 00000-0000"
+              placeholder="(11) 91234-5678"
               required
               autocomplete="tel-national"
               maxlength="15"
               pattern="^\(\d{2}\) 9\d{4}-\d{4}$"
             />
+            <p class="error" aria-live="polite"></p>
           </div>
 
           <!-- Password -->
@@ -73,6 +77,7 @@
                 minlength="8"
                 maxlength="16"
                 autocomplete="new-password"
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,16}$"
               />
               <button type="button" class="toggle" aria-label="Show password">
                 <!-- eye open -->
@@ -110,6 +115,7 @@
               <div class="bar"></div>
               <span class="label">Password strength</span>
             </div>
+            <p class="error" aria-live="polite"></p>
           </div>
 
           <!-- Confirm Password -->
@@ -155,8 +161,10 @@
                 </svg>
               </button>
             </div>
+            <p class="error" aria-live="polite"></p>
           </div>
 
+          <!-- Botão de envio (sem <a>) -->
           <button type="submit" class="btn">
             Get Started <span class="arrow" aria-hidden="true">➜</span>
           </button>
